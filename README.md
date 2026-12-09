@@ -8,18 +8,29 @@ GA4 does not recognise AI assistants as a channel: their visits end up in *Refer
 
 | You want to… | Use |
 | --- | --- |
-| Add an "AI assistants" channel to GA4 reports, including historical data | `npx ai-referrals ga4` |
+| Add an "AI assistants" channel to GA4 reports | `ai-referrals ga4` |
 | Send an `ai_referral` event to GA4 / GTM from the browser | the snippet |
-| Count AI visits in Nginx/Apache access logs, including visitors your JS analytics miss | `npx ai-referrals logs access.log` |
+| Count AI visits in Nginx/Apache access logs, including visitors your JS analytics miss | `ai-referrals logs access.log` |
 | Classify referrers in your own code (Node, edge functions, ETL) | `classify()` |
 | Use the raw data in another language | `ai-referrals/sources.json` |
 
-> **Not on npm yet.** Until it is published, run the commands below from a clone: `git clone` this repo, then `npm install && npm run build`, and use `node dist/cli.js` wherever this README says `npx ai-referrals`.
+## Install
+
+It installs straight from GitHub and builds itself on install. It needs Node 20 or later and has no runtime dependencies.
+
+```sh
+# run once, without installing
+npx github:anikolaidis01/ai-referrals ga4
+
+# or install the command globally
+npm install -g github:anikolaidis01/ai-referrals
+ai-referrals ga4
+```
 
 ## Quick start: GA4 channel group (no code on your site)
 
 ```sh
-npx ai-referrals ga4
+ai-referrals ga4
 ```
 
 This prints an anchored regex for the **Source** / **Session source** condition and the steps to add it as a custom channel group. Put the new channel **above** Referral and Organic Search. Custom channel groups are generally reported to apply to past data as well, so you may also see AI traffic you have already received.
@@ -27,13 +38,13 @@ This prints an anchored regex for the **Source** / **Session source** condition 
 If GA4 rejects the pattern as too long, split it into several conditions joined with OR:
 
 ```sh
-npx ai-referrals ga4 --max-length 100
+ai-referrals ga4 --max-length 100
 ```
 
 ## Browser snippet (GA4 via GTM)
 
 ```sh
-npx ai-referrals snippet > ai-referrals.js
+ai-referrals snippet > ai-referrals.js
 ```
 
 Load it on every page, either inline before your GTM container or as a GTM *Custom HTML* tag on *All Pages* (wrap it in `<script>…</script>` there). It writes to the dataLayer, which GTM reads; a gtag.js-only site without GTM will not pick the event up yet. When a visit lands from an AI assistant, it pushes:
@@ -58,8 +69,8 @@ You can change the dataLayer or event name by setting `window.aiReferralsConfig 
 ## Access logs
 
 ```sh
-npx ai-referrals logs /var/log/nginx/access.log
-zcat access.log.*.gz | npx ai-referrals logs --json
+ai-referrals logs /var/log/nginx/access.log
+zcat access.log.*.gz | ai-referrals logs --json
 ```
 
 This reads the standard *combined* log format and reports AI-referred requests per assistant with their top landing pages. Only 2xx/3xx responses are counted. Logs include visitors who declined analytics consent or block scripts, so this gives a second figure to compare with GA4.
@@ -67,7 +78,7 @@ This reads the standard *combined* log format and reports AI-referred requests p
 ## Library
 
 ```sh
-npm install ai-referrals
+npm install github:anikolaidis01/ai-referrals
 ```
 
 ```ts

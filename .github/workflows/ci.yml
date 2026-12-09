@@ -26,3 +26,15 @@ jobs:
       - run: npm run build
       - name: Smoke-test the built CLI
         run: node dist/cli.js classify https://chatgpt.com/
+
+  # The published/installed package supports Node 20; tests need 22.18+ (type stripping).
+  build-node20:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: node dist/cli.js classify https://chatgpt.com/
