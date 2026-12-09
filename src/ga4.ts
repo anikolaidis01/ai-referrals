@@ -62,10 +62,10 @@ export function ga4Instructions(result: Ga4RegexResult = ga4SourceRegex()): stri
   const lines = [
     "GA4 → Admin → Data display → Channel groups → Create new channel group",
     "  1. Add a channel named \"AI assistants\".",
-    "  2. Condition: Session source  matches regex  (one condition per pattern, joined with OR):",
+    "  2. Condition: Source (session source)  matches regex  (one condition per pattern, joined with OR):",
     ...result.patterns.map((p) => `       ${p}`),
     "  3. Drag \"AI assistants\" ABOVE \"Referral\" and \"Organic Search\" (rules are evaluated top-down).",
-    "  4. Save. The group applies to historical data too; use it in Reports → Acquisition → Traffic acquisition.",
+    "  4. Save, then pick the group in Reports → Acquisition → Traffic acquisition.",
   ];
   if (result.skipped.length) {
     lines.push("", "Not expressible on session source (host only); they match only when the full referrer URL is available (snippet, logs):");

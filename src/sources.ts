@@ -55,7 +55,7 @@ export const sources: readonly AiSource[] = [
     kind: "answer-engine",
     referrers: [{ host: "perplexity.ai" }],
     utmSources: [],
-    notes: "Identified by referrer only; app traffic without a referrer lands in Direct.",
+    notes: "Perplexity does not add its own utm_source; it is identified by referrer only, and app traffic without a referrer lands in Direct. Its Comet browser looks the same.",
   },
   {
     id: "claude",

@@ -22,7 +22,7 @@ GA4 does not recognise AI assistants as a channel: their visits end up in *Refer
 npx ai-referrals ga4
 ```
 
-This prints an anchored regex for **Session source** and the steps to add it as a custom channel group. Put the new channel **above** Referral and Organic Search. Channel groups apply to past data, so you can see AI traffic you have already received.
+This prints an anchored regex for the **Source** / **Session source** condition and the steps to add it as a custom channel group. Put the new channel **above** Referral and Organic Search. Custom channel groups are generally reported to apply to past data as well, so you may also see AI traffic you have already received.
 
 If GA4 rejects the pattern as too long, split it into several conditions joined with OR:
 
@@ -96,7 +96,7 @@ The dataset only includes hosts that unambiguously belong to an AI assistant. Sh
 
 ## Supported sources
 
-<!-- Generated with: npx ai-referrals list -->
+<!-- Kept in sync with src/sources.ts by test/readme.test.ts -->
 
 | id | Assistant | Hosts | utm_source |
 | --- | --- | --- | --- |
@@ -114,6 +114,16 @@ The dataset only includes hosts that unambiguously belong to an AI assistant. Sh
 | `phind` | Phind | phind.com | |
 | `poe` | Poe | poe.com | |
 | `huggingchat` | HuggingChat | huggingface.co/chat | |
+
+## Related projects
+
+Other tools in this area take different approaches:
+
+- [Loamly](https://github.com/loamly/loamly) is a tracker with its own detection signals.
+- [Upstash Agent Analytics](https://github.com/upstash/agent-analytics) records AI crawler and assistant visits in Upstash.
+- `@spyglasses/sdk` and `@apideck/agent-analytics` detect bots and referrers inside an app or middleware.
+
+`ai-referrals` is narrower. It has no service and no runtime dependencies, and it works with the GA4 / GTM setup you already have: a dataset, a regex, a snippet and a log reader.
 
 ## Contributing a source
 

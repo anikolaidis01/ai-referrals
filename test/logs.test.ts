@@ -65,7 +65,7 @@ test("cli: classify exits 2 when something is not AI traffic", () => {
 });
 
 test("cli: ga4, list, snippet and errors", () => {
-  assert.match(execFileSync(process.execPath, [cli, "ga4"], { encoding: "utf8" }), /Session source/);
+  assert.match(execFileSync(process.execPath, [cli, "ga4"], { encoding: "utf8" }), /Source \(session source\)/);
   assert.match(execFileSync(process.execPath, [cli, "list"], { encoding: "utf8" }), /^chatgpt/m);
   assert.match(execFileSync(process.execPath, [cli, "snippet"], { encoding: "utf8" }), /ai_referral/);
   assert.equal(run(["ga4", "--max-length", "abc"]).status, 1);
