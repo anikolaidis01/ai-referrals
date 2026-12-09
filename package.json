@@ -1,0 +1,28 @@
+{
+  "name": "ai-referrals",
+  "version": "0.1.0",
+  "description": "Detect visitors who arrive from AI assistants (ChatGPT, Perplexity, Claude, Gemini, Copilot…). A tested, versioned dataset plus generators for GA4, GTM and server logs.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["ai", "analytics", "ga4", "referrer", "chatgpt", "perplexity", "claude", "gemini", "llm", "seo", "aeo", "geo"],
+  "engines": { "node": ">=20" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./sources.json": "./dist/sources.json",
+    "./snippet": "./dist/ai-referrals.snippet.js"
+  },
+  "bin": { "ai-referrals": "./dist/cli.js" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/build-artifacts.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.3"
+  }
+}
