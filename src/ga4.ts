@@ -68,7 +68,7 @@ export function ga4Instructions(result: Ga4RegexResult = ga4SourceRegex()): stri
     "  4. Save. The group applies to historical data too; use it in Reports → Acquisition → Traffic acquisition.",
   ];
   if (result.skipped.length) {
-    lines.push("", "Not expressible on session source (host only); these are covered by the snippet and log tools:");
+    lines.push("", "Not expressible on session source (host only); they match only when the full referrer URL is available (snippet, logs):");
     for (const s of result.skipped) lines.push(`  - ${s.id}: ${s.rule}`);
   }
   return lines.join("\n");

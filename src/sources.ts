@@ -8,7 +8,8 @@
  *   what identifies the assistant (e.g. `gemini.google.com`, never `google.com`).
  * - Use `pathPrefix` only when the host is shared with non-AI traffic (e.g. huggingface.co/chat).
  *   Browsers usually send only the origin as referrer (strict-origin-when-cross-origin), so
- *   path-based entries match only when the full referrer URL is available (e.g. server logs).
+ *   path-based entries match only when a full referrer URL is available (older browsers,
+ *   sites with a permissive Referrer-Policy, or a referrer passed along by other means).
  * - `utmSources` are lowercase `utm_source` values the assistant itself appends to outbound links.
  * - Never add a host that also carries ordinary search or social traffic (google.com, bing.com,
  *   x.com): it would misclassify non-AI visits. Document such blind spots in README instead.
@@ -80,7 +81,7 @@ export const sources: readonly AiSource[] = [
     kind: "assistant",
     referrers: [{ host: "copilot.microsoft.com" }, { host: "bing.com", pathPrefix: "/chat" }],
     utmSources: [],
-    notes: "bing.com/chat is the legacy Bing Chat URL and only matches when the full referrer path is known.",
+    notes: "bing.com/chat is the legacy Bing Chat URL and only matches when the full referrer URL is available.",
   },
   {
     id: "deepseek",
@@ -154,6 +155,6 @@ export const sources: readonly AiSource[] = [
     kind: "aggregator",
     referrers: [{ host: "huggingface.co", pathPrefix: "/chat" }],
     utmSources: [],
-    notes: "huggingface.co is shared with non-chat pages, so this only matches when the full referrer path is known.",
+    notes: "huggingface.co is shared with non-chat pages, so this only matches when the full referrer URL is available.",
   },
 ];
