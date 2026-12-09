@@ -1,0 +1,23 @@
+name: Add or fix an AI source
+description: Report an AI assistant that sends traffic, or a wrong/missing hostname or utm_source.
+labels: [dataset]
+body:
+  - type: input
+    id: product
+    attributes:
+      label: Assistant
+      placeholder: e.g. Le Chat (Mistral AI)
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What the visit looks like
+      description: The referrer and/or utm_source you saw, where you saw it (GA4 session source, access log, document.referrer), and roughly when. Remove anything identifying your visitors.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Is the host shared with non-AI traffic? Does the app strip the referrer?
