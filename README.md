@@ -14,6 +14,8 @@ GA4 does not recognise AI assistants as a channel: their visits end up in *Refer
 | Classify referrers in your own code (Node, edge functions, ETL) | `classify()` |
 | Use the raw data in another language | `ai-referrals/sources.json` |
 
+> **Not on npm yet.** Until it is published, run the commands below from a clone: `git clone` this repo, then `npm install && npm run build`, and use `node dist/cli.js` wherever this README says `npx ai-referrals`.
+
 ## Quick start: GA4 channel group (no code on your site)
 
 ```sh
@@ -28,13 +30,13 @@ If GA4 rejects the pattern as too long, split it into several conditions joined 
 npx ai-referrals ga4 --max-length 100
 ```
 
-## Browser snippet (GA4 via GTM or gtag)
+## Browser snippet (GA4 via GTM)
 
 ```sh
 npx ai-referrals snippet > ai-referrals.js
 ```
 
-Load it on every page, either inline or as a GTM *Custom HTML* tag on *All Pages*. When a visit lands from an AI assistant, it pushes:
+Load it on every page, either inline before your GTM container or as a GTM *Custom HTML* tag on *All Pages* (wrap it in `<script>…</script>` there). It writes to the dataLayer, which GTM reads; a gtag.js-only site without GTM will not pick the event up yet. When a visit lands from an AI assistant, it pushes:
 
 ```js
 { event: "ai_referral", ai_source_id: "perplexity", ai_source_name: "Perplexity", ai_match: "referrer" }
